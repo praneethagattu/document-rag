@@ -1,0 +1,13 @@
+Project Nova Release Notes (Internal v1.4)
+
+Deployment & Infrastructure:
+Project Nova runs on two Linux worker nodes: node-alpha (4 vCPU, 16 GB RAM) and node-beta (8 vCPU, 32 GB RAM).
+During peak traffic, ingestion workers must cap batch size at 64 items to prevent out-of-memory (OOM) restarts on node-alpha.
+Scheduled database maintenance runs every Sunday from 02:00 UTC to 02:45 UTC. Read-only queries stay online, while write transactions pause for up to 3 minutes.
+
+Authentication & Rate Limits:
+API clients authenticate using a bearer token passed in the Authorization header.
+Free-tier keys allow 120 requests per minute; standard keys allow 1,200 requests per minute. Returning a 429 status code indicates rate limiting.
+
+Known Issues:
+Large scanned PDFs without embedded text layers currently fail during text extraction unless pre-processed externally.python .\phase1_basic_rag.py
